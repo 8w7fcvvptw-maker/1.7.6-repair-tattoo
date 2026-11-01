@@ -17,3 +17,9 @@ Thumbs.db
 
 # Dependencies (if any added later)
 node_modules/
+
+# Generated static output / local deployment configuration
+dist/
+.vercel/
+.env.*
+!.env.example

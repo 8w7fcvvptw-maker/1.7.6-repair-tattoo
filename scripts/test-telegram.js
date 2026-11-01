@@ -8,6 +8,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+if (process.env.NODE_TEST_CONTEXT || !process.argv.includes('--send-live')) {
+  console.error('[test-telegram] Live network/messages disabled. Explicit --send-live is required; do not use in automated tests.');
+  process.exit(process.env.NODE_TEST_CONTEXT ? 0 : 1);
+}
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const envPath = join(root, '.env');
 

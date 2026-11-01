@@ -1,3 +1,4 @@
+import { build } from './site-build.js';
 /**
  * Pre-deploy validation for static landing + Vercel serverless API.
  * Ensures required files and asset references exist before Vercel deploy.
@@ -14,6 +15,8 @@ const REQUIRED_FILES = [
   'privacy.html',
   'css/style.css',
   'js/main.js',
+  'js/booking.js',
+  'site.config.json',
   'api/send.js',
   'robots.txt',
   'sitemap.xml',
@@ -114,11 +117,10 @@ const seoChecks = [
   { name: 'Meta title', pattern: /<title>Тату мастер Анжелика в Воронеже/ },
   { name: 'Meta description', pattern: /name="description" content="Аккуратные тату в Воронеже/ },
   { name: 'OG title', pattern: /property="og:title" content="Тату мастер Анжелика/ },
-  { name: 'OG image', pattern: /property="og:image" content="PLACEHOLDER_URL\/images\/og-image\.png"/ },
   { name: 'Twitter card', pattern: /name="twitter:card" content="summary_large_image"/ },
   { name: 'Aftercare section', pattern: /id="aftercare"/ },
   { name: 'Atmosphere video', pattern: /id="atmosphere"/ },
-  { name: 'Real reviews', pattern: /review-card__name">Артём/ },
+  { name: 'Reviews markup (authenticity not verified)', pattern: /review-card__name">Артём/ },
   { name: 'Floating CTA', pattern: /id="floating-cta"/ },
   { name: 'ProfessionalService schema', pattern: /"@type": "ProfessionalService"/ },
 ];
@@ -140,4 +142,7 @@ if (!sendApi.includes('export default')) {
 
 ok('Vercel serverless API handler present');
 
-console.log('\n[build] Validation passed. Ready for deploy.\n');
+try {
+  const result = build(root, { production: process.argv.includes('--production') || process.env.VERCEL_ENV === 'production', siteUrl: process.env.SITE_URL });
+  console.log(result.production ? '[build] Production artifacts validated.' : '[build] Preview only: noindex; production domain/documents still require confirmation.');
+} catch (error) { fail(error.message); }

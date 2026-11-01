@@ -4,27 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Production URLs are generated from confirmed SITE_URL by the build. -->
+  <meta name="robots" content="noindex, nofollow">
   <!-- Primary SEO -->
   <title>Тату мастер Анжелика в Воронеже — минимализм, графика, аккуратные тату</title>
   <meta name="description" content="Аккуратные тату в Воронеже: минимализм, графика, небольшие тату, консультация и запись через VK. Скидка 10% за подписку на группу.">
   <meta name="keywords" content="тату мастер Воронеж, тату Воронеж, сделать тату в Воронеже, минимализм тату Воронеж, графика тату Воронеж, маленькие тату Воронеж, женский тату мастер Воронеж">
-  <!-- PLACEHOLDER: заменить на финальный URL после деплоя -->
-  <link rel="canonical" href="PLACEHOLDER_URL">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Тату мастер Анжелика — Воронеж">
   <meta property="og:title" content="Тату мастер Анжелика в Воронеже — минимализм, графика, аккуратные тату">
   <meta property="og:description" content="Аккуратные тату в Воронеже: минимализм, графика, небольшие тату. Консультация и запись через VK. Скидка 10% за подписку.">
-  <!-- PLACEHOLDER: og:image должен быть абсолютным URL после деплоя -->
-  <meta property="og:image" content="PLACEHOLDER_URL/images/og-image.png">
   <meta property="og:image:alt" content="Тату мастер Анжелика — минимализм и графика в Воронеже">
-  <meta property="og:url" content="PLACEHOLDER_URL">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Тату мастер Анжелика в Воронеже">
   <meta name="twitter:description" content="Минимализм, графика и аккуратные тату. Запись через VK, скидка 10% за подписку.">
-  <meta name="twitter:image" content="PLACEHOLDER_URL/images/og-image.png">
 
   <!-- Local SEO -->
   <meta name="geo.region" content="RU-VOR">
@@ -528,22 +524,24 @@
         <div class="section__header fade-in">
           <span class="section__eyebrow">Запись</span>
           <h2 class="section__title">Оставить заявку</h2>
-          <p class="section__subtitle">Отвечу в течение дня и помогу с записью</p>
+          <p class="section__subtitle">Подготовьте сообщение для VK. Отправка и подтверждение записи — в переписке с мастером.</p>
         </div>
+        <p id="booking-status" role="status" aria-live="polite" tabindex="-1"></p>
         <form class="booking__form glass fade-in" id="booking-form" novalidate>
+          <div hidden aria-hidden="true"><label for="website">Оставьте поле пустым</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200"></div>
           <div class="form__group">
             <label for="name" class="form__label">Имя *</label>
-            <input type="text" id="name" name="name" class="form__input" placeholder="Ваше имя" required autocomplete="name">
+            <input type="text" id="name" name="name" maxlength="80" aria-describedby="name-error" class="form__input" placeholder="Ваше имя" required autocomplete="name">
             <span class="form__error" id="name-error"></span>
           </div>
           <div class="form__group">
             <label for="phone" class="form__label">Телефон *</label>
-            <input type="tel" id="phone" name="phone" class="form__input" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+            <input type="tel" id="phone" name="phone" maxlength="32" aria-describedby="phone-error" class="form__input" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
             <span class="form__error" id="phone-error"></span>
           </div>
           <div class="form__group">
             <label for="service" class="form__label">Услуга *</label>
-            <select id="service" name="service" class="form__input form__select" required>
+            <select id="service" name="service" aria-describedby="service-error" class="form__input form__select" required>
               <option value="" disabled selected>Выберите услугу</option>
               <option value="tattoo">Татуировка</option>
               <option value="sketch">Разработка эскиза</option>
@@ -560,40 +558,38 @@
           </div>
           <div class="form__group form__group--full">
             <label for="message" class="form__label">Комментарий</label>
-            <textarea id="message" name="message" class="form__input form__textarea" placeholder="Идея, стиль, размер, место на теле..." rows="4"></textarea>
+            <textarea id="message" name="message" maxlength="2000" aria-describedby="message-error" class="form__input form__textarea" placeholder="Идея, стиль, размер, место на теле..." rows="4"></textarea>
+            <span class="form__error" id="message-error"></span>
           </div>
           <div class="form__group form__group--full">
             <label class="form__checkbox">
-              <input type="checkbox" id="consent" name="consent" required>
-              <span>Я согласен(а) на <a href="privacy.html" target="_blank" rel="noopener" class="form__link">обработку персональных данных</a></span>
+              <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error" required>
+              <span>Я согласен(а) на обработку данных для записи. <a href="privacy.html#consent" target="_blank" rel="noopener" class="form__link">Условия согласия</a> и <a href="privacy.html" target="_blank" rel="noopener" class="form__link">политика</a>.</span>
             </label>
             <span class="form__error" id="consent-error"></span>
           </div>
           <div class="form__group form__group--full">
-            <button type="submit" class="btn btn--primary btn--full" id="submit-btn">Отправить заявку</button>
+            <button type="submit" class="btn btn--primary btn--full" id="submit-btn" disabled>Подготовить для VK</button>
           </div>
         </form>
-        <div class="booking__success" id="booking-success">
-          <div class="booking__success-icon" aria-hidden="true">&#10003;</div>
-          <h3>Заявка отправлена!</h3>
-          <p>Свяжусь с вами в ближайшее время для подтверждения записи.</p>
-        </div>
-        <div class="booking__handoff" id="booking-handoff">
+        <noscript><p>Для подготовки сообщения нужен JavaScript. Можно написать мастеру напрямую: <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer">открыть VK</a>.</p></noscript>
+        <div class="booking__handoff" id="booking-handoff" hidden>
           <div class="booking__handoff-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           </div>
-          <h3 class="booking__handoff-title">Заявка подготовлена</h3>
-          <p class="booking__handoff-text">Нажмите «Скопировать и открыть VK» — текст заявки скопируется, затем откроется чат. Вставьте сообщение в поле ввода и отправьте.</p>
+          <h3 class="booking__handoff-title">Сообщение для VK</h3>
+          <p class="booking__handoff-text">Скопируйте текст, откройте VK, вставьте и отправьте сообщение вручную. Форму можно редактировать. Подготовка текста и открытие диалога не означают отправку или подтверждение записи.</p>
           <div class="booking__handoff-preview-wrap">
             <label for="booking-handoff-preview" class="booking__handoff-preview-label">Ваше сообщение</label>
             <textarea id="booking-handoff-preview" class="booking__handoff-preview" rows="9" readonly aria-label="Текст заявки для отправки мастеру"></textarea>
           </div>
           <p class="booking__handoff-copy" id="booking-handoff-copy" role="status" aria-live="polite"></p>
           <div class="booking__handoff-actions">
-            <button type="button" class="btn btn--primary btn--full booking__handoff-btn" id="booking-handoff-btn">Скопировать и открыть VK</button>
-            <a href="https://t.me/Anj_lika_S" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full booking__handoff-btn-secondary" id="booking-handoff-telegram">Отправить в Telegram</a>
+            <button type="button" class="btn btn--primary btn--full booking__handoff-btn" id="booking-handoff-btn">Скопировать текст</button>
+            <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full" id="booking-handoff-vk">Открыть VK</a>
+            <a href="https://t.me/Anj_lika_S" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full booking__handoff-btn-secondary" id="booking-handoff-telegram">Открыть Telegram</a>
           </div>
-          <p class="booking__handoff-hint">В Telegram текст подставится автоматически — останется нажать «Отправить».</p>
+          <p class="booking__handoff-hint">Открытие мессенджера не отправляет заявку. Вставьте текст вручную и нажмите «Отправить».</p>
         </div>
       </div>
     </section>
@@ -663,7 +659,7 @@
     </a>
   </div>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="js/main.js"></script>
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -672,9 +668,7 @@
     "@type": "ProfessionalService",
     "name": "Тату мастер Анжелика",
     "description": "Аккуратные тату в Воронеже: минимализм, графика, небольшие тату. Консультация и запись через VK.",
-    "url": "PLACEHOLDER_URL",
     "telephone": "+79397812057",
-    "image": "PLACEHOLDER_URL/images/og-image.png",
     "areaServed": {
       "@type": "City",
       "name": "Воронеж"

@@ -1,4 +1,3 @@
 User-agent: *
-Allow: /
-# PLACEHOLDER: вставить финальный URL после деплоя
-Sitemap: PLACEHOLDER_URL/sitemap.xml
+Disallow: /
+# Preview/source only. Production robots is generated after domain confirmation.

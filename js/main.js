@@ -1,11 +1,11 @@
+import { initBooking } from './booking.js';
+
 /* ===== DOM REFERENCES ===== */
 const header         = document.getElementById('header');
 const burger         = document.getElementById('burger');
 const nav            = document.getElementById('nav');
 const navLinks       = document.querySelectorAll('.nav__link');
 const bookingForm    = document.getElementById('booking-form');
-const bookingSuccess = document.getElementById('booking-success');
-const submitBtn      = document.getElementById('submit-btn');
 
 const lightbox       = document.getElementById('lightbox');
 const lightboxImg    = document.getElementById('lightbox-img');
@@ -78,6 +78,7 @@ const fadeObserver = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
         entry.target.classList.add('visible');
         fadeObserver.unobserve(entry.target);
       }
@@ -86,7 +87,10 @@ const fadeObserver = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
 );
 
-fadeElements.forEach(el => fadeObserver.observe(el));
+fadeElements.forEach(el => {
+  el.classList.add('reveal-pending');
+  fadeObserver.observe(el);
+});
 
 /* ===== PORTFOLIO FILTER ===== */
 portfolioFilters.forEach(filterBtn => {
@@ -183,7 +187,7 @@ const validators = {
   name: value => {
     const trimmed = value.trim();
     if (!trimmed) return 'Введите ваше имя';
-    if (trimmed.length < MIN_NAME_LENGTH) return 'Имя должно содержать минимум 2 символа';
+    if (trimmed.length < MIN_NAME_LENGTH || value.length > 80 || !/^[\p{L}\p{M} .’'\-]+$/u.test(value) || !/\p{L}/u.test(value)) return 'Имя: 2–80 символов, только буквы, пробелы, точки и дефисы';
     return '';
   },
   phone: value => {
@@ -207,6 +211,7 @@ const FORM_FIELDS = Object.keys(validators).filter(f => f !== 'consent');
 function showError(fieldId, message) {
   const input = document.getElementById(fieldId);
   const error = document.getElementById(`${fieldId}-error`);
+  input.setAttribute('aria-invalid', String(Boolean(message)));
   if (message) {
     input.classList.add('invalid');
     if (error) error.textContent = message;
@@ -225,10 +230,15 @@ function validateForm() {
     if (error) isValid = false;
   }
 
+  const messageError = document.getElementById('message').value.length > 2000 ? 'Комментарий: не более 2000 символов' : '';
+  showError('message', messageError);
+  if (messageError) isValid = false;
+
   const consentError = validators.consent();
   showError('consent', consentError);
   if (consentError) isValid = false;
 
+  if (!isValid) bookingForm.querySelector('.invalid')?.focus();
   return isValid;
 }
 
@@ -243,161 +253,7 @@ document.getElementById('consent').addEventListener('change', () => {
 });
 
 /* ===== FORM SUBMISSION ===== */
-const VK_MESSAGES_URL = 'https://vk.com/im?sel=-238183715';
-const TELEGRAM_CONTACT_URL = 'https://t.me/Anj_lika_S';
-
-const SERVICE_LABELS = {
-  tattoo: 'Татуировка',
-  sketch: 'Разработка эскиза',
-  coverup: 'Перекрытие',
-  correction: 'Коррекция',
-};
-
-const bookingHandoff = document.getElementById('booking-handoff');
-const bookingHandoffPreview = document.getElementById('booking-handoff-preview');
-const bookingHandoffBtn = document.getElementById('booking-handoff-btn');
-const bookingHandoffTelegram = document.getElementById('booking-handoff-telegram');
-const bookingHandoffCopyStatus = document.getElementById('booking-handoff-copy');
-
-function buildBookingMessage(data) {
-  const lines = [
-    'Здравствуйте! Хочу записаться на тату.',
-    '',
-    `Имя: ${data.name}`,
-    `Телефон / контакт: ${data.phone}`,
-    `Услуга: ${SERVICE_LABELS[data.service] || data.service}`,
-  ];
-
-  if (data.date) lines.push(`Желаемая дата: ${data.date}`);
-  if (data.message) lines.push(`Комментарий: ${data.message}`);
-
-  lines.push('', 'Пришла/пришёл с сайта.');
-  return lines.join('\n');
-}
-
-async function copyBookingText(text) {
-  if (!text) return false;
-
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    /* clipboard API blocked — try execCommand */
-  }
-
-  if (bookingHandoffPreview) {
-    bookingHandoffPreview.focus();
-    bookingHandoffPreview.select();
-    bookingHandoffPreview.setSelectionRange(0, text.length);
-
-    try {
-      if (document.execCommand('copy')) return true;
-    } catch {
-      /* ignore */
-    }
-  }
-
-  return false;
-}
-
-function setHandoffCopyStatus(message, isSuccess = false) {
-  if (!bookingHandoffCopyStatus) return;
-  bookingHandoffCopyStatus.textContent = message;
-  bookingHandoffCopyStatus.classList.toggle('booking__handoff-copy--success', isSuccess);
-}
-
-async function submitBookingForm(data) {
-  const response = await fetch('/api/send', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
-
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error(body.error || `HTTP ${response.status}`);
-  }
-}
-
-function showBookingHandoff(message) {
-  bookingForm.style.display = 'none';
-  bookingSuccess.classList.remove('show');
-
-  if (bookingHandoffPreview) bookingHandoffPreview.value = message;
-  if (bookingHandoffTelegram) {
-    bookingHandoffTelegram.href = `${TELEGRAM_CONTACT_URL}?text=${encodeURIComponent(message)}`;
-  }
-
-  setHandoffCopyStatus('');
-
-  if (bookingHandoff) {
-    bookingHandoff.removeAttribute('hidden');
-    bookingHandoff.classList.add('show');
-    bookingHandoff.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}
-
-bookingHandoffPreview?.addEventListener('focus', () => {
-  bookingHandoffPreview.select();
-});
-
-bookingHandoffBtn?.addEventListener('click', async () => {
-  const text = bookingHandoffPreview?.value || '';
-  const copied = await copyBookingText(text);
-
-  if (copied) {
-    setHandoffCopyStatus(
-      'Текст скопирован. В чате VK нажмите и удерживайте поле ввода → «Вставить» → «Отправить».',
-      true
-    );
-  } else {
-    setHandoffCopyStatus(
-      'Не удалось скопировать автоматически. Нажмите на текст заявки выше, выделите и скопируйте вручную.',
-      false
-    );
-  }
-
-  window.setTimeout(() => {
-    window.open(VK_MESSAGES_URL, '_blank', 'noopener,noreferrer');
-  }, copied ? 900 : 400);
-});
-
-bookingForm.addEventListener('submit', async e => {
-  e.preventDefault();
-
-  if (!validateForm()) return;
-
-  const formData = {
-    name:    document.getElementById('name').value.trim(),
-    phone:   document.getElementById('phone').value.trim(),
-    service: document.getElementById('service').value,
-    date:    dateDisplay.value,
-    message: document.getElementById('message').value.trim(),
-  };
-
-  const preparedMessage = buildBookingMessage(formData);
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Отправка...';
-
-  try {
-    await submitBookingForm(formData);
-    bookingForm.style.display = 'none';
-    if (bookingHandoff) {
-      bookingHandoff.classList.remove('show');
-      bookingHandoff.setAttribute('hidden', '');
-    }
-    bookingSuccess.classList.add('show');
-    bookingSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } catch {
-    showBookingHandoff(preparedMessage);
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Отправить заявку';
-  }
-});
+initBooking({ document, window, validateForm });
 
 /* ===== PHONE MASK ===== */
 const phoneInput = document.getElementById('phone');

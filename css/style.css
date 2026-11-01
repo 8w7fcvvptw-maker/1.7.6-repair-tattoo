@@ -276,10 +276,16 @@ input, select, textarea {
 
 /* ===== ANIMATIONS ===== */
 .fade-in {
-  opacity: 0;
-  transform: translateY(32px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
               transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide content only after its reveal observer is ready. */
+.fade-in.reveal-pending {
+  opacity: 0;
+  transform: translateY(32px);
 }
 
 .fade-in.visible {
@@ -591,8 +597,8 @@ input, select, textarea {
   overflow: hidden;
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-soft);
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
               transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -2205,7 +2211,8 @@ input, select, textarea {
     scroll-behavior: auto;
   }
 
-  .fade-in {
+  .fade-in,
+  .fade-in.reveal-pending {
     opacity: 1;
     transform: none;
     transition: none;
