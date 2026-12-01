@@ -1,11 +1,8 @@
-import { initBooking } from './booking.js';
-
 /* ===== DOM REFERENCES ===== */
 const header         = document.getElementById('header');
 const burger         = document.getElementById('burger');
 const nav            = document.getElementById('nav');
 const navLinks       = document.querySelectorAll('.nav__link');
-const bookingForm    = document.getElementById('booking-form');
 
 const lightbox       = document.getElementById('lightbox');
 const lightboxImg    = document.getElementById('lightbox-img');
@@ -17,6 +14,7 @@ const portfolioFilters = document.querySelectorAll('.portfolio__filter');
 
 let portfolioItems   = document.querySelectorAll('.portfolio__item:not(.is-hidden)');
 let currentImageIndex = 0;
+let lightboxTrigger;
 let portfolioImages  = [];
 
 function refreshPortfolioItems() {
@@ -37,6 +35,7 @@ window.addEventListener('scroll', () => {
 function closeMobileNav() {
   burger.classList.remove('active');
   burger.setAttribute('aria-expanded', 'false');
+  burger.setAttribute('aria-label', 'Открыть меню');
   nav.classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -45,12 +44,20 @@ burger.addEventListener('click', () => {
   const isOpen = nav.classList.toggle('open');
   burger.classList.toggle('active', isOpen);
   burger.setAttribute('aria-expanded', String(isOpen));
+  burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
   document.body.style.overflow = isOpen ? 'hidden' : '';
 });
 
 navLinks.forEach(link => {
   link.addEventListener('click', closeMobileNav);
 });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    closeMobileNav(); burger.focus();
+  }
+});
+window.matchMedia('(max-width: 768px)').addEventListener('change', closeMobileNav);
 
 /* ===== ACTIVE NAV LINK ===== */
 const navSections = document.querySelectorAll('section[id]');
@@ -117,15 +124,20 @@ portfolioFilters.forEach(filterBtn => {
 /* ===== LIGHTBOX ===== */
 function openLightbox(index) {
   if (!portfolioImages.length) return;
+  lightboxTrigger = document.activeElement;
   currentImageIndex = index;
   lightboxImg.src = portfolioImages[index];
   lightboxImg.alt = portfolioItems[index].querySelector('img').alt;
   lightbox.classList.add('active');
+  lightbox.removeAttribute('inert');
+  lightboxClose.focus();
   document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
   lightbox.classList.remove('active');
+  lightbox.setAttribute('inert', '');
+  lightboxTrigger?.focus();
   document.body.style.overflow = '';
 }
 
@@ -145,7 +157,13 @@ function showNextImage() {
 
 function bindPortfolioClicks() {
   portfolioItems.forEach((item, index) => {
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `Открыть: ${item.querySelector('img').alt}`);
     item.onclick = () => openLightbox(index);
+    item.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(index); }
+    };
   });
 }
 
@@ -161,6 +179,11 @@ lightbox.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (!lightbox.classList.contains('active')) return;
+  if (e.key === 'Tab') {
+    const buttons = [lightboxClose, lightboxPrev, lightboxNext];
+    const index = buttons.indexOf(document.activeElement);
+    e.preventDefault(); buttons[(index + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+  }
   if (e.key === 'Escape')     closeLightbox();
   if (e.key === 'ArrowLeft')  showPrevImage();
   if (e.key === 'ArrowRight') showNextImage();
@@ -177,201 +200,6 @@ faqItems.forEach(item => {
       });
     }
   });
-});
-
-/* ===== FORM VALIDATION ===== */
-const MIN_NAME_LENGTH = 2;
-const PHONE_REGEX = /^\+?\d{10,15}$/;
-
-const validators = {
-  name: value => {
-    const trimmed = value.trim();
-    if (!trimmed) return 'Введите ваше имя';
-    if (trimmed.length < MIN_NAME_LENGTH || value.length > 80 || !/^[\p{L}\p{M} .’'\-]+$/u.test(value) || !/\p{L}/u.test(value)) return 'Имя: 2–80 символов, только буквы, пробелы, точки и дефисы';
-    return '';
-  },
-  phone: value => {
-    if (!value.trim()) return 'Введите номер телефона';
-    const cleaned = value.replace(/[\s\-\(\)]/g, '');
-    if (!PHONE_REGEX.test(cleaned)) return 'Введите корректный номер телефона';
-    return '';
-  },
-  service: value => {
-    if (!value) return 'Выберите услугу';
-    return '';
-  },
-  consent: () => {
-    const checkbox = document.getElementById('consent');
-    return checkbox && checkbox.checked ? '' : 'Необходимо согласие на обработку данных';
-  },
-};
-
-const FORM_FIELDS = Object.keys(validators).filter(f => f !== 'consent');
-
-function showError(fieldId, message) {
-  const input = document.getElementById(fieldId);
-  const error = document.getElementById(`${fieldId}-error`);
-  input.setAttribute('aria-invalid', String(Boolean(message)));
-  if (message) {
-    input.classList.add('invalid');
-    if (error) error.textContent = message;
-  } else {
-    input.classList.remove('invalid');
-    if (error) error.textContent = '';
-  }
-}
-
-function validateForm() {
-  let isValid = true;
-
-  for (const field of FORM_FIELDS) {
-    const error = validators[field](document.getElementById(field).value);
-    showError(field, error);
-    if (error) isValid = false;
-  }
-
-  const messageError = document.getElementById('message').value.length > 2000 ? 'Комментарий: не более 2000 символов' : '';
-  showError('message', messageError);
-  if (messageError) isValid = false;
-
-  const consentError = validators.consent();
-  showError('consent', consentError);
-  if (consentError) isValid = false;
-
-  if (!isValid) bookingForm.querySelector('.invalid')?.focus();
-  return isValid;
-}
-
-FORM_FIELDS.forEach(fieldId => {
-  document.getElementById(fieldId).addEventListener('input', e => {
-    showError(fieldId, validators[fieldId](e.target.value));
-  });
-});
-
-document.getElementById('consent').addEventListener('change', () => {
-  showError('consent', validators.consent());
-});
-
-/* ===== FORM SUBMISSION ===== */
-initBooking({ document, window, validateForm });
-
-/* ===== PHONE MASK ===== */
-const phoneInput = document.getElementById('phone');
-
-phoneInput.addEventListener('input', () => {
-  let val = phoneInput.value.replace(/\D/g, '');
-
-  if (val.startsWith('8')) val = '7' + val.slice(1);
-  if (val.length === 0) { phoneInput.value = ''; return; }
-
-  let formatted = '+';
-  if (val.length > 0) formatted += val.slice(0, 1);
-  if (val.length > 1) formatted += ' (' + val.slice(1, 4);
-  if (val.length > 4) formatted += ') ' + val.slice(4, 7);
-  if (val.length > 7) formatted += '-' + val.slice(7, 9);
-  if (val.length > 9) formatted += '-' + val.slice(9, 11);
-
-  phoneInput.value = formatted;
-});
-
-/* ===== CUSTOM CALENDAR ===== */
-const dateDisplay = document.getElementById('date-display');
-const dateHidden  = document.getElementById('date');
-const calPopup    = document.getElementById('cal-popup');
-
-let calYear  = new Date().getFullYear();
-let calMonth = new Date().getMonth();
-
-const MONTH_NAMES = ['Январь','Февраль','Март','Апрель','Май','Июнь',
-                     'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const WEEK_DAYS   = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-
-function renderCalendar() {
-  const today    = new Date(); today.setHours(0, 0, 0, 0);
-  const selected = dateHidden.value;
-
-  const firstDay = new Date(calYear, calMonth, 1);
-  let startDow = firstDay.getDay();
-  startDow = startDow === 0 ? 6 : startDow - 1;
-
-  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-
-  let html = `
-    <div class="cal-header">
-      <button type="button" class="cal-nav" id="cal-prev" aria-label="Предыдущий месяц">&#8249;</button>
-      <span class="cal-header__title">${MONTH_NAMES[calMonth]} ${calYear}</span>
-      <button type="button" class="cal-nav" id="cal-next" aria-label="Следующий месяц">&#8250;</button>
-    </div>
-    <div class="cal-weekdays">
-      ${WEEK_DAYS.map(d => `<span class="cal-weekday">${d}</span>`).join('')}
-    </div>
-    <div class="cal-days">
-  `;
-
-  for (let i = 0; i < startDow; i++) {
-    html += `<button type="button" class="cal-day" disabled></button>`;
-  }
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    const date   = new Date(calYear, calMonth, d);
-    const iso    = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    const isPast = date < today;
-    const isTod  = date.getTime() === today.getTime();
-    const isSel  = iso === selected;
-
-    html += `<button type="button" class="cal-day ${isTod ? 'is-today' : ''} ${isSel ? 'is-selected' : ''}"
-               data-date="${iso}" ${isPast ? 'disabled' : ''}>${d}</button>`;
-  }
-
-  html += `</div>`;
-  calPopup.innerHTML = html;
-
-  document.getElementById('cal-prev').addEventListener('click', e => {
-    e.stopPropagation();
-    calMonth--;
-    if (calMonth < 0) { calMonth = 11; calYear--; }
-    renderCalendar();
-  });
-
-  document.getElementById('cal-next').addEventListener('click', e => {
-    e.stopPropagation();
-    calMonth++;
-    if (calMonth > 11) { calMonth = 0; calYear++; }
-    renderCalendar();
-  });
-
-  calPopup.querySelectorAll('.cal-day[data-date]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const iso = btn.dataset.date;
-      const [y, m, day] = iso.split('-');
-      dateHidden.value  = iso;
-      dateDisplay.value = `${day}.${m}.${y}`;
-      closeCalendar();
-    });
-  });
-}
-
-function openCalendar() {
-  calPopup.classList.add('is-open');
-  calPopup.setAttribute('aria-hidden', 'false');
-  renderCalendar();
-}
-
-function closeCalendar() {
-  calPopup.classList.remove('is-open');
-  calPopup.setAttribute('aria-hidden', 'true');
-}
-
-dateDisplay.addEventListener('click', () => {
-  calPopup.classList.contains('is-open') ? closeCalendar() : openCalendar();
-});
-
-document.addEventListener('click', e => {
-  if (!document.getElementById('date-wrapper').contains(e.target)) closeCalendar();
-});
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeCalendar();
 });
 
 /* ===== FLOATING MOBILE CTA ===== */

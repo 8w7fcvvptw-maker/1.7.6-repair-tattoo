@@ -6,14 +6,13 @@
   "description": "Landing page for tattoo master Angelika, Voronezh",
   "scripts": {
     "dev": "npm run build && serve dist -l 3000",
-    "dev:api": "vercel dev",
-    "test:telegram": "node scripts/test-telegram.js",
     "build": "node scripts/build.js",
     "start": "serve dist -l 3000",
     "preview": "npm run build && npm run start",
-    "test": "node --test tests/send.test.js tests/booking.test.js tests/site-build.test.js",
-    "check:syntax": "node --check api/send.js && node --check js/main.js && node --check js/booking.js && node --check scripts/build.js && node --check scripts/site-build.js && node --check scripts/test-telegram.js && node --check scripts/browser-mock.js",
-    "build:production": "node scripts/build.js --production"
+    "test": "node --test tests/site-build.test.js tests/hero.test.js",
+    "check:syntax": "node --check js/main.js && node --check js/hero.js && node --check scripts/build.js && node --check scripts/site-build.js",
+    "build:production": "node scripts/build.js --production",
+    "check": "npm run check:syntax"
   },
   "devDependencies": {
     "serve": "^14.2.4"

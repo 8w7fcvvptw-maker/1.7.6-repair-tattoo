@@ -8,19 +8,19 @@
   <meta name="robots" content="noindex, nofollow">
   <!-- Primary SEO -->
   <title>Тату мастер Анжелика в Воронеже — минимализм, графика, аккуратные тату</title>
-  <meta name="description" content="Аккуратные тату в Воронеже: минимализм, графика, небольшие тату, консультация и запись через VK. Скидка 10% за подписку на группу.">
+  <meta name="description" content="Аккуратные тату в Воронеже: минимализм, графика, небольшие тату, консультация и запись через VK.">
   <meta name="keywords" content="тату мастер Воронеж, тату Воронеж, сделать тату в Воронеже, минимализм тату Воронеж, графика тату Воронеж, маленькие тату Воронеж, женский тату мастер Воронеж">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Тату мастер Анжелика — Воронеж">
   <meta property="og:title" content="Тату мастер Анжелика в Воронеже — минимализм, графика, аккуратные тату">
-  <meta property="og:description" content="Аккуратные тату в Воронеже: минимализм, графика, небольшие тату. Консультация и запись через VK. Скидка 10% за подписку.">
+  <meta property="og:description" content="Аккуратные тату в Воронеже: минимализм, графика, небольшие тату. Консультация и запись через VK.">
   <meta property="og:image:alt" content="Тату мастер Анжелика — минимализм и графика в Воронеже">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Тату мастер Анжелика в Воронеже">
-  <meta name="twitter:description" content="Минимализм, графика и аккуратные тату. Запись через VK, скидка 10% за подписку.">
+  <meta name="twitter:description" content="Минимализм, графика и аккуратные тату. Обсуждение идеи и запись через VK.">
 
   <!-- Local SEO -->
   <meta name="geo.region" content="RU-VOR">
@@ -31,30 +31,39 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <noscript><style>
+    @media (max-width: 768px) {
+      .header--lux { position: relative; height: auto; }
+      .header--lux .header__inner { flex-wrap: wrap; padding-block: 16px; }
+      .header--lux .header__nav { position: static; transform: none; width: 100%; height: auto; padding: 16px 0 0; border: 0; }
+      .header--lux .nav__list { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+      .header__burger, .portfolio__filters { display: none; }
+    }
+  </style></noscript>
 </head>
 <body>
 
   <!-- Header -->
-  <header class="header" id="header">
+  <a href="#booking" class="lux-skip">Перейти к записи</a>
+  <header class="header header--lux" id="header">
     <div class="container header__inner">
       <a href="#hero" class="header__logo" aria-label="На главную">
-        <span class="logo-accent">Anji</span>
+        <span class="lux-wordmark">ANJI<span class="lux-wordmark__detail">TATTOO</span></span>
       </a>
       <nav class="header__nav" id="nav" aria-label="Основная навигация">
         <ul class="nav__list">
           <li><a href="#about" class="nav__link">О мастере</a></li>
           <li><a href="#portfolio" class="nav__link">Работы</a></li>
-          <li><a href="#process" class="nav__link">Запись</a></li>
+          <li><a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="nav__link">Запись в VK</a></li>
           <li><a href="#faq" class="nav__link">FAQ</a></li>
-          <li><a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="nav__link nav__link--cta" aria-label="Написать мастеру в сообщениях VK">Написать мастеру</a></li>
+          <li><a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="nav__link nav__link--cta" aria-label="Обсудить тату в сообщениях VK">Обсудить тату</a></li>
         </ul>
       </nav>
-      <button class="header__burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+      <button class="header__burger" id="burger" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -64,49 +73,28 @@
 
   <main>
 
-    <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="hero__bg">
-        <img src="images/hero-bg.png" alt="" class="hero__bg-img" fetchpriority="high" width="1920" height="1080">
+    <!-- Dark Luxury Hero: content is visible without JavaScript. -->
+    <section class="hero hero--lux" id="hero" aria-labelledby="lux-title">
+      <div class="lux-media" aria-hidden="true">
+        <img class="lux-poster" src="images/hero-poster.jpg" alt="" width="592" height="1280" fetchpriority="high">
+        <video id="hero-video" class="lux-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="images/hero-poster.jpg">
+          <source data-src="videos/process.mp4" type="video/mp4">
+        </video>
       </div>
-      <div class="hero__overlay"></div>
-      <div class="container hero__content">
-        <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="hero__badge fade-in">
-          <span class="hero__badge-dot"></span>
-          Скидка 10% за подписку на группу VK
-        </a>
-        <h1 class="hero__title fade-in">
-          Тату, которые хочется носить годами
+      <div class="lux-shade" aria-hidden="true"></div>
+      <div class="lux-content">
+        <h1 class="lux-title" id="lux-title" aria-label="ANJI TATTOO">
+          <span class="lux-title__main" aria-hidden="true"><span>A</span><span>N</span><span>J</span><span>I</span></span>
+          <span class="lux-title__script" aria-hidden="true">Tattoo</span>
         </h1>
-        <p class="hero__subtitle fade-in">
-          Тату мастер в Воронеже — минимализм, графика и маленькие аккуратные тату. Индивидуальный подход и запись через VK.
-        </p>
-        <div class="hero__actions fade-in">
-          <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--cta" aria-label="Написать мастеру в сообщениях VK">Написать мастеру</a>
-          <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--cta-secondary" aria-label="Открыть группу VK">Группа VK</a>
+        <p class="lux-description">Минимализм, графика и небольшие тату.<br><span>Анжелика · Воронеж.</span></p>
+        <div class="hero__actions lux-actions">
+          <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="btn btn--primary lux-primary" aria-label="Обсудить тату в сообщениях VK" data-magnetic><span>Обсудить тату</span><span class="lux-arrow" aria-hidden="true">↗</span></a>
+          <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="btn--cta-secondary lux-secondary" aria-label="Открыть группу VK">Группа VK</a>
         </div>
-        <ul class="hero__features fade-in" aria-label="Преимущества">
-          <li class="hero__feature">
-            <svg class="hero__feature-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0l-3.5-3.5a1 1 0 111.4-1.4l2.8 2.8 6.8-6.8a1 1 0 011.4 0z" fill="currentColor"/></svg>
-            Стерильные расходники
-          </li>
-          <li class="hero__feature">
-            <svg class="hero__feature-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0l-3.5-3.5a1 1 0 111.4-1.4l2.8 2.8 6.8-6.8a1 1 0 011.4 0z" fill="currentColor"/></svg>
-            Одноразовые иглы
-          </li>
-          <li class="hero__feature">
-            <svg class="hero__feature-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0l-3.5-3.5a1 1 0 111.4-1.4l2.8 2.8 6.8-6.8a1 1 0 011.4 0z" fill="currentColor"/></svg>
-            Комфортная атмосфера
-          </li>
-          <li class="hero__feature">
-            <svg class="hero__feature-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0l-3.5-3.5a1 1 0 111.4-1.4l2.8 2.8 6.8-6.8a1 1 0 011.4 0z" fill="currentColor"/></svg>
-            Бесплатная консультация
-          </li>
-        </ul>
       </div>
-      <a href="#vk-promo" class="hero__scroll" aria-label="Прокрутить вниз">
-        <span class="hero__scroll-line"></span>
-      </a>
+      <button type="button" class="lux-video-toggle" id="hero-video-toggle" aria-controls="hero-video" hidden>Включить видео</button>
+      <a class="lux-next" href="#atmosphere"><span>Дальше — атмосфера сеанса</span><span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- Atmosphere / Process video -->
@@ -120,7 +108,6 @@
               muted
               loop
               playsinline
-              autoplay
               preload="none"
               poster="images/master-photo.png"
               aria-hidden="true"
@@ -147,20 +134,20 @@
         <div class="vk-promo__card glass fade-in">
           <div class="vk-promo__glow" aria-hidden="true"></div>
           <div class="vk-promo__content">
-            <span class="vk-promo__label">Специальное предложение</span>
-            <h2 class="vk-promo__title">Подпишитесь на группу VK и&nbsp;получите скидку&nbsp;10% на&nbsp;первую тату</h2>
-            <p class="vk-promo__text">Там публикую новые работы, эскизы и свободные окна для записи. Подписка — и скидка ваша.</p>
-            <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="btn btn--vk btn--cta" aria-label="Подписаться на группу VK и получить скидку">
+            <span class="vk-promo__label">Больше работ в VK</span>
+            <h2 class="vk-promo__title">Идеи для тату и&nbsp;новые работы — в&nbsp;группе VK</h2>
+            <p class="vk-promo__text">Следите за новыми работами и эскизами. Для обсуждения своей идеи напишите в сообщения сообщества.</p>
+            <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="btn btn--vk btn--cta" aria-label="Подписаться на группу VK">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.339-3.202-2.17-3.042-2.763-5.32-2.763-5.778 0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/>
               </svg>
-              Получить скидку
+              Подписаться на группу
             </a>
           </div>
           <div class="vk-promo__visual fade-in" aria-hidden="true">
             <div class="vk-promo__discount">
-              <span class="vk-promo__discount-value">−10%</span>
-              <span class="vk-promo__discount-label">на первую тату</span>
+              <span class="vk-promo__discount-value">VK</span>
+              <span class="vk-promo__discount-label">работы и эскизы</span>
             </div>
           </div>
         </div>
@@ -180,7 +167,7 @@
           <h2 class="section__title section__title--left">Привет! Меня зовут Анжелика</h2>
           <div class="about__copy">
             <p>Я молодой тату мастер из Воронежа. Работаю в минимализме, графике и небольших аккуратных тату — от идеи до готовой работы.</p>
-            <p>Активно пополняю портфолио и рада новым проектам. Для первых клиентов — приятные условия и внимательный индивидуальный подход.</p>
+            <p>Активно пополняю портфолио и рада новым проектам. Каждую идею обсуждаем индивидуально.</p>
           </div>
           <div class="about__values">
             <p class="about__values-title">Для меня важно:</p>
@@ -209,6 +196,11 @@
           <h2 class="section__title">Работы</h2>
           <p class="section__subtitle">Примеры работ: графика, минимализм и маленькие тату в Воронеже</p>
         </div>
+        <div class="portfolio__price glass fade-in">
+          <h3>Сколько стоит тату?</h3>
+          <p>Стоимость зависит от размера, детализации эскиза и места на теле. Анжелика назовёт стоимость после обсуждения идеи в VK — пришлите фото-пример, примерный размер и расположение.</p>
+          <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Обсудить стоимость в VK</a>
+        </div>
         <div class="portfolio__filters fade-in" role="tablist" aria-label="Фильтр работ">
           <button class="portfolio__filter is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
           <button class="portfolio__filter" data-filter="minimal" role="tab" aria-selected="false">Минимализм</button>
@@ -217,36 +209,36 @@
         </div>
         <div class="portfolio__grid">
           <article class="portfolio__item fade-in" data-category="graphic" data-index="0">
-            <img src="images/work-7.png" alt="Тату в графическом стиле — работа мастера Анжелики, Воронеж" loading="lazy">
+            <img src="images/work-7.png" alt="Привидение с котом — графическая татуировка" loading="lazy">
             <div class="portfolio__overlay">
-              <span class="portfolio__tag">Графика</span>
+              <span class="portfolio__tag">Графика · привидение с котом</span>
               <span class="portfolio__zoom" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg>
               </span>
             </div>
           </article>
           <article class="portfolio__item portfolio__item--tall fade-in" data-category="flora" data-index="1">
-            <img src="images/work-8.png" alt="Тату с цветами в графическом стиле — Воронеж" loading="lazy">
+            <img src="images/work-8.png" alt="Лилии на плече — цветочный мотив" loading="lazy">
             <div class="portfolio__overlay">
-              <span class="portfolio__tag">Флора</span>
+              <span class="portfolio__tag">Флора · лилии</span>
               <span class="portfolio__zoom" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg>
               </span>
             </div>
           </article>
           <article class="portfolio__item fade-in" data-category="graphic" data-index="2">
-            <img src="images/work-9.png" alt="Графическая тату работа — минимализм, Воронеж" loading="lazy">
+            <img src="images/work-9.png" alt="Череп и роза — графическая татуировка" loading="lazy">
             <div class="portfolio__overlay">
-              <span class="portfolio__tag">Графика</span>
+              <span class="portfolio__tag">Графика · череп и роза</span>
               <span class="portfolio__zoom" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg>
               </span>
             </div>
           </article>
           <article class="portfolio__item fade-in" data-category="minimal" data-index="3">
-            <img src="images/work-10.png" alt="Минималистичная тату работа — Воронеж" loading="lazy">
+            <img src="images/work-10.png" alt="Бендер — татуировка с персонажем" loading="lazy">
             <div class="portfolio__overlay">
-              <span class="portfolio__tag">Минимализм</span>
+              <span class="portfolio__tag">Персонаж · Бендер</span>
               <span class="portfolio__zoom" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg>
               </span>
@@ -330,7 +322,7 @@
             </div>
             <div class="timeline__content glass">
               <h3 class="timeline__title">Пишете в сообщения</h3>
-              <p class="timeline__text">Telegram, VK или форма на сайте — как удобнее</p>
+              <p class="timeline__text">Напишите в сообщения сообщества VK: пришлите идею или фото-пример.</p>
             </div>
           </li>
           <li class="timeline__item fade-in">
@@ -340,7 +332,7 @@
             </div>
             <div class="timeline__content glass">
               <h3 class="timeline__title">Обсуждаем идею</h3>
-              <p class="timeline__text">Рассказываете задумку — я задаю уточняющие вопросы</p>
+              <p class="timeline__text">Укажите примерный размер и место на теле — я задам уточняющие вопросы и назову стоимость.</p>
             </div>
           </li>
           <li class="timeline__item fade-in">
@@ -360,7 +352,7 @@
             </div>
             <div class="timeline__content glass">
               <h3 class="timeline__title">Назначаем дату сеанса</h3>
-              <p class="timeline__text">Выбираем удобное время и готовимся к сеансу</p>
+              <p class="timeline__text">Согласуем дату и условия сеанса в переписке. Детали места приёма в Воронеже сообщу после согласования.</p>
             </div>
           </li>
         </ol>
@@ -518,78 +510,16 @@
       </div>
     </section>
 
-    <!-- Booking -->
-    <section class="booking section" id="booking">
+    <!-- Booking: direct links work without JavaScript. -->
+    <section class="booking section" id="booking" aria-labelledby="booking-title">
       <div class="container">
-        <div class="section__header fade-in">
-          <span class="section__eyebrow">Запись</span>
-          <h2 class="section__title">Оставить заявку</h2>
-          <p class="section__subtitle">Подготовьте сообщение для VK. Отправка и подтверждение записи — в переписке с мастером.</p>
-        </div>
-        <p id="booking-status" role="status" aria-live="polite" tabindex="-1"></p>
-        <form class="booking__form glass fade-in" id="booking-form" novalidate>
-          <div hidden aria-hidden="true"><label for="website">Оставьте поле пустым</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200"></div>
-          <div class="form__group">
-            <label for="name" class="form__label">Имя *</label>
-            <input type="text" id="name" name="name" maxlength="80" aria-describedby="name-error" class="form__input" placeholder="Ваше имя" required autocomplete="name">
-            <span class="form__error" id="name-error"></span>
-          </div>
-          <div class="form__group">
-            <label for="phone" class="form__label">Телефон *</label>
-            <input type="tel" id="phone" name="phone" maxlength="32" aria-describedby="phone-error" class="form__input" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
-            <span class="form__error" id="phone-error"></span>
-          </div>
-          <div class="form__group">
-            <label for="service" class="form__label">Услуга *</label>
-            <select id="service" name="service" aria-describedby="service-error" class="form__input form__select" required>
-              <option value="" disabled selected>Выберите услугу</option>
-              <option value="tattoo">Татуировка</option>
-              <option value="sketch">Разработка эскиза</option>
-              <option value="coverup">Перекрытие</option>
-              <option value="correction">Коррекция</option>
-            </select>
-            <span class="form__error" id="service-error"></span>
-          </div>
-          <div class="form__group" id="date-wrapper">
-            <label for="date-display" class="form__label">Желаемая дата</label>
-            <input type="text" id="date-display" class="form__input" placeholder="дд.мм.гггг" readonly>
-            <input type="hidden" id="date" name="date">
-            <div class="cal-popup" id="cal-popup" aria-hidden="true"></div>
-          </div>
-          <div class="form__group form__group--full">
-            <label for="message" class="form__label">Комментарий</label>
-            <textarea id="message" name="message" maxlength="2000" aria-describedby="message-error" class="form__input form__textarea" placeholder="Идея, стиль, размер, место на теле..." rows="4"></textarea>
-            <span class="form__error" id="message-error"></span>
-          </div>
-          <div class="form__group form__group--full">
-            <label class="form__checkbox">
-              <input type="checkbox" id="consent" name="consent" aria-describedby="consent-error" required>
-              <span>Я согласен(а) на обработку данных для записи. <a href="privacy.html#consent" target="_blank" rel="noopener" class="form__link">Условия согласия</a> и <a href="privacy.html" target="_blank" rel="noopener" class="form__link">политика</a>.</span>
-            </label>
-            <span class="form__error" id="consent-error"></span>
-          </div>
-          <div class="form__group form__group--full">
-            <button type="submit" class="btn btn--primary btn--full" id="submit-btn" disabled>Подготовить для VK</button>
-          </div>
-        </form>
-        <noscript><p>Для подготовки сообщения нужен JavaScript. Можно написать мастеру напрямую: <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer">открыть VK</a>.</p></noscript>
-        <div class="booking__handoff" id="booking-handoff" hidden>
-          <div class="booking__handoff-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          </div>
-          <h3 class="booking__handoff-title">Сообщение для VK</h3>
-          <p class="booking__handoff-text">Скопируйте текст, откройте VK, вставьте и отправьте сообщение вручную. Форму можно редактировать. Подготовка текста и открытие диалога не означают отправку или подтверждение записи.</p>
-          <div class="booking__handoff-preview-wrap">
-            <label for="booking-handoff-preview" class="booking__handoff-preview-label">Ваше сообщение</label>
-            <textarea id="booking-handoff-preview" class="booking__handoff-preview" rows="9" readonly aria-label="Текст заявки для отправки мастеру"></textarea>
-          </div>
-          <p class="booking__handoff-copy" id="booking-handoff-copy" role="status" aria-live="polite"></p>
-          <div class="booking__handoff-actions">
-            <button type="button" class="btn btn--primary btn--full booking__handoff-btn" id="booking-handoff-btn">Скопировать текст</button>
-            <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full" id="booking-handoff-vk">Открыть VK</a>
-            <a href="https://t.me/Anj_lika_S" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full booking__handoff-btn-secondary" id="booking-handoff-telegram">Открыть Telegram</a>
-          </div>
-          <p class="booking__handoff-hint">Открытие мессенджера не отправляет заявку. Вставьте текст вручную и нажмите «Отправить».</p>
+        <div class="booking__card glass fade-in">
+          <span class="section__eyebrow">Запись в VK</span>
+          <h2 class="section__title" id="booking-title">Начнём с вашей идеи</h2>
+          <p>Пришлите в сообщения сообщества идею или фото-пример, примерный размер тату и место на теле.</p>
+          <p>Анжелика обсудит детали, назовёт стоимость и согласует сеанс. Приём — в Воронеже; детали места мастер сообщит после согласования.</p>
+          <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Обсудить тату в VK</a>
+          <p class="booking__note">Запись подтверждается в переписке с мастером.</p>
         </div>
       </div>
     </section>
@@ -597,7 +527,7 @@
   </main>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <div class="lightbox" id="lightbox" inert role="dialog" aria-modal="true" aria-label="Просмотр работы">
     <button class="lightbox__close" id="lightbox-close" aria-label="Закрыть">&times;</button>
     <button class="lightbox__prev" id="lightbox-prev" aria-label="Предыдущее">&lsaquo;</button>
     <button class="lightbox__next" id="lightbox-next" aria-label="Следующее">&rsaquo;</button>
@@ -614,26 +544,16 @@
           <span class="logo-accent">Anji</span>
         </a>
         <p class="footer__city">г. Воронеж</p>
-        <a href="https://yandex.ru/maps/?text=%D1%83%D0%BB.%20%D0%9B%D1%91%D1%82%D1%87%D0%B8%D0%BA%D0%B0%20%D0%A9%D0%B5%D1%80%D0%B1%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%2C%2010%2C%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6" target="_blank" rel="noopener noreferrer" class="footer__address footer__address--link">
-          ул. Лётчика Щербакова, 10
-          <span class="footer__address-hint">Открыть в Яндекс Картах</span>
-        </a>
-        <p class="footer__hours">Пн–Сб: 11:00 – 21:00</p>
+        <p class="footer__address">Детали места приёма — после согласования сеанса в VK.</p>
       </div>
       <div class="footer__contacts">
-        <h4>Контакты</h4>
-        <a href="tel:+79397812057" class="footer__link">+7 (939) 781-20-57</a>
-        <a href="https://t.me/Anj_lika_S" target="_blank" rel="noopener noreferrer" class="footer__link">Telegram</a>
+        <h4>Запись</h4>
+        <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="footer__link">Сообщения сообщества VK</a>
         <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="footer__link">ВКонтакте</a>
       </div>
       <div class="footer__social">
         <h4>Соцсети</h4>
         <div class="footer__social-links">
-          <a href="https://t.me/Anj_lika_S" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-          </a>
           <a href="https://vk.com/anjelika_tattoo_vrn" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="ВКонтакте">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
               <path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.339-3.202-2.17-3.042-2.763-5.32-2.763-5.778 0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/>
@@ -644,13 +564,13 @@
     </div>
     <div class="footer__bottom">
       <div class="container">
-        <p>&copy; 2026 Anji. Все права защищены.</p>
+        <p>&copy; 2026 Anji. Все права защищены. · <a href="privacy.html">О данных и конфиденциальности</a></p>
       </div>
     </div>
   </footer>
 
   <!-- Mobile floating CTA -->
-  <div class="floating-cta" id="floating-cta" aria-hidden="true">
+  <div class="floating-cta" id="floating-cta">
     <a href="https://vk.com/im?sel=-238183715" target="_blank" rel="noopener noreferrer" class="floating-cta__btn btn btn--primary btn--cta" aria-label="Написать мастеру в сообщениях VK">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
         <path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.339-3.202-2.17-3.042-2.763-5.32-2.763-5.778 0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.864 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/>
@@ -660,52 +580,56 @@
   </div>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/hero.js"></script>
 
   <!-- Structured Data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Тату мастер Анжелика",
-    "description": "Аккуратные тату в Воронеже: минимализм, графика, небольшие тату. Консультация и запись через VK.",
-    "telephone": "+79397812057",
-    "areaServed": {
-      "@type": "City",
-      "name": "Воронеж"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Лётчика Щербакова, 10",
-      "addressLocality": "Воронеж",
-      "addressRegion": "RU-VOR",
-      "addressCountry": "RU"
-    },
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-      "opens": "11:00",
-      "closes": "21:00"
-    }],
-    "sameAs": [
-      "https://vk.com/anjelika_tattoo_vrn",
-      "https://t.me/Anj_lika_S"
-    ],
-    "knowsAbout": [
-      "Татуировки",
-      "Минимализм",
-      "Графика",
-      "Небольшие тату"
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Услуги тату мастера",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Татуировка — минимализм" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Татуировка — графика" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Небольшие аккуратные тату" } }
-      ]
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Тату мастер Анжелика",
+  "description": "Аккуратные тату в Воронеже: минимализм, графика, небольшие тату. Консультация и запись через VK.",
+  "areaServed": {
+    "@type": "City",
+    "name": "Воронеж"
+  },
+  "sameAs": [
+    "https://vk.com/anjelika_tattoo_vrn"
+  ],
+  "knowsAbout": [
+    "Татуировки",
+    "Минимализм",
+    "Графика",
+    "Небольшие тату"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Услуги тату мастера",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Татуировка — минимализм"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Татуировка — графика"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Небольшие аккуратные тату"
+        }
+      }
+    ]
   }
+}
   </script>
 </body>
 </html>
